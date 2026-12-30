@@ -2,107 +2,151 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
 <title>배구부 데이터 분석 - 내 팀</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#ffffff;--bg2:#f8f9fa;--bg3:#f1f3f5;
-  --text:#212529;--text2:#6c757d;--text3:#adb5bd;
-  --border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.18);
-  --blue:#185FA5;--blue-bg:#E6F1FB;
-  --amber:#854F0B;--amber-bg:#FAEEDA;
-  --red:#A32D2D;--red-bg:#FCEBEB;
-  --radius:8px;--radius-lg:12px;
+  --bg:#fff;--bg2:#F7F8FA;--bg3:#F2F4F6;
+  --text:#191F28;--text2:#5B6573;--text3:#9AA3AF;
+  --border:rgba(25,31,40,.08);--border2:rgba(25,31,40,.15);
+  --blue:#185FA5;--blue-bg:rgba(24,95,165,.10);
+  --red:#CF3A2E;--red-bg:#FDEBE9;
+  --radius:12px;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:var(--bg3);color:var(--text);font-size:14px}
-.header{background:var(--bg);border-bottom:1px solid var(--border);padding:32px 24px}
-.header-inner{max-width:960px;margin:0 auto}
-.header-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.header h1{font-size:24px;font-weight:700;margin-bottom:6px}
-.header p{font-size:14px;color:var(--text2);margin-bottom:20px}
-.guide-btn{flex-shrink:0}
-.search-row{display:flex;gap:10px}
-.search-row input{flex:1;font-size:14px;padding:11px 14px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg2);color:var(--text)}
-.search-row input:focus{outline:2px solid var(--blue);outline-offset:1px}
-.btn{padding:10px 18px;font-size:13px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg);color:var(--text);cursor:pointer;font-weight:600;transition:all .15s;white-space:nowrap}
+body{font-family:var(--font);background:var(--bg3);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input{font-family:inherit;color:inherit}
+.topbar{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.topbar-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center}
+.brand-mark svg{width:20px;height:20px}
+.content{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hero h1{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.hero h1 small{font-size:15px;font-weight:600;color:var(--text3);margin-left:8px;letter-spacing:0}
+.hero p{font-size:14px;color:var(--text2);margin-top:6px}
+.hero-btns{display:flex;gap:8px}
+.btn{padding:10px 18px;font-size:14px;border-radius:12px;border:1px solid var(--border2);background:var(--bg);color:var(--text);cursor:pointer;font-weight:600;white-space:nowrap;line-height:1.3;transition:transform .12s ease,background-color .15s ease,filter .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--bg2)}
-.btn-p{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn-p:hover{opacity:.85}
-.content{max-width:960px;margin:0 auto;padding:28px 16px 100px}
-.section-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:32px}
-.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative;text-decoration:none;color:inherit;display:block}
-.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:var(--border2)}
-.card-name{font-size:15px;font-weight:700;margin-bottom:4px;padding-right:28px}
-.card-meta{font-size:12px;color:var(--text3)}
-.remove-btn{position:absolute;top:12px;right:12px;background:none;border:none;font-size:16px;cursor:pointer;color:var(--text3);line-height:1;padding:4px;border-radius:6px}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-p{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-p:hover{background:var(--text);filter:brightness(1.25)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text2);padding:8px 12px}
+.btn-ghost:hover{background:var(--bg3);color:var(--text)}
+.btn-ghost svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+#search-wrap{display:none;margin-bottom:16px}
+#search{width:100%;font-size:15px;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--bg);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+#search:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{position:relative;display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:16px 18px;cursor:pointer;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.04);transition:transform .16s ease,box-shadow .2s ease,border-color .2s ease;-webkit-tap-highlight-color:transparent;animation:cardIn .35s ease both}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,24,40,.10);border-color:var(--border2)}
+.card:active{transform:scale(.98)}
+.card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}.card:nth-child(n+5){animation-delay:.16s}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.av{width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.card-name{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{font-size:12.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.go{color:var(--text3);flex-shrink:0;transition:transform .16s ease,color .16s ease}
+.card:hover .go{transform:translateX(3px);color:var(--text)}
+.remove-btn{position:absolute;top:8px;right:8px;width:26px;height:26px;background:none;border:none;font-size:16px;cursor:pointer;color:var(--text3);line-height:1;border-radius:50%;opacity:0;transition:opacity .15s,background-color .15s,color .15s}
+.card:hover .remove-btn,.remove-btn:focus-visible{opacity:1}
 .remove-btn:hover{color:var(--red);background:var(--red-bg)}
-.empty{text-align:center;padding:50px 20px;color:var(--text3);font-size:14px;line-height:1.7}
-.actions{position:fixed;bottom:28px;right:28px;z-index:100;display:flex;gap:10px}
-.actions button{padding:14px 20px;font-size:14px;border-radius:99px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;padding:20px}
-.overlay.open{display:flex}
-.modal{background:var(--bg);border-radius:var(--radius-lg);width:min(440px,100%);padding:24px;box-shadow:0 8px 40px rgba(0,0,0,.18)}
-.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-title{font-size:16px;font-weight:700}
-.x-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text2);line-height:1}
-.fgrp{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
-.fgrp label{font-size:12px;font-weight:600;color:var(--text2)}
-.fgrp input{font-size:13px;padding:9px 11px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg2);color:var(--text);width:100%}
-.fgrp input:focus{outline:2px solid var(--blue);outline-offset:1px}
-.fgrp .hint{font-size:11px;color:var(--text3);margin-top:2px}
-.modal-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
-.toast-wrap{position:fixed;bottom:24px;left:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
-.toast{padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;background:#212529;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-.toast.success{background:#2D6A4F}
-.toast.error{background:#A32D2D}
-.guide-overlay .modal{width:min(880px,100%);height:min(90vh,900px);padding:0;display:flex;flex-direction:column}
+@media(hover:none){.remove-btn{opacity:.6}}
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;background:var(--bg);border:1px dashed var(--border2);border-radius:22px}
+.empty-ic{width:64px;height:64px;border-radius:22px;background:var(--bg3);color:var(--text2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.empty-t{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.empty-s{font-size:14px;color:var(--text2);line-height:1.65}
+.empty-btns{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(16,24,40,.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex;animation:ovIn .18s ease both}
+.modal{background:var(--bg);border-radius:24px;width:min(440px,100%);padding:24px;box-shadow:0 24px 60px rgba(16,24,40,.28);max-height:92vh;overflow-y:auto}
+.overlay.open>.modal{animation:modalIn .26s cubic-bezier(.2,.9,.3,1.05) both}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.x-btn{background:var(--bg3);border:none;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--text2);line-height:1;display:flex;align-items:center;justify-content:center;transition:transform .12s,background-color .15s}
+.x-btn:hover{background:#E8EBEF;color:var(--text)}
+.x-btn:active{transform:scale(.92)}
+.fgrp{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fgrp label{font-size:12.5px;font-weight:600;color:var(--text2)}
+.fgrp input{font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid var(--border2);background:var(--bg);color:var(--text);width:100%}
+.fgrp input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.fgrp .hint{font-size:12px;color:var(--text3);margin-top:2px;line-height:1.5}
+.modal-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;background:#191F28;color:#fff;box-shadow:0 8px 24px rgba(16,24,40,.25);animation:modalIn .2s ease;max-width:90vw}
+.toast.success{background:#0B7A4B}
+.toast.error{background:#CF3A2E}
+.guide-overlay .modal{width:min(880px,100%);height:min(90vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
 .guide-overlay .modal-hd{padding:14px 18px;margin-bottom:0;border-bottom:1px solid var(--border);flex-shrink:0}
 .guide-overlay .modal-hd-actions{display:flex;align-items:center;gap:14px}
-.guide-overlay .modal-hd-actions a{font-size:12px;color:var(--text2);text-decoration:none}
+.guide-overlay .modal-hd-actions a{font-size:13px;color:var(--text2);text-decoration:none;font-weight:500}
 .guide-overlay .modal-hd-actions a:hover{color:var(--blue)}
 .guide-overlay iframe{flex:1;width:100%;border:none;background:var(--bg2)}
-.guide-card{background:var(--blue-bg);border-color:var(--border)}
-.guide-card .card-meta{color:var(--blue)}
+@media(max-width:640px){
+  .content{padding:24px 16px 60px}
+  .topbar-in{padding:12px 16px}
+  .hero h1{font-size:24px}
+  .hero-btns{width:100%}
+  .hero-btns .btn{flex:1}
+  .grid{grid-template-columns:1fr}
+  .overlay{align-items:flex-end;padding:0}
+  .modal{border-radius:24px 24px 0 0;width:100%;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+  .overlay.open>.modal{animation:sheetIn .28s cubic-bezier(.2,.9,.3,1) both}
+  .guide-overlay{align-items:stretch}
+  .guide-overlay .modal{border-radius:0;height:100%}
+  .btn-ghost .lbl{display:none}
+  .btn-ghost svg{margin-right:0}
+}
+@keyframes sheetIn{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="header-inner">
-    <div class="header-top-row">
-      <div>
-        <h1>🏐 배구부 데이터 분석</h1>
-        <p>내가 추가한 팀만 여기에 보여요. 팀 이름(또는 주소)과 코드를 아는 사람만 팀을 확인할 수 있어요.</p>
-      </div>
-      <button class="btn guide-btn" onclick="openGuide()">📖 사용설명서</button>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.6 5.6 3.4 9M12 3C9.5 5.6 8.4 8.6 8.6 12M3.4 14.5c3.2-.4 6.2.5 8.6 2.9M20.6 14.5c-3.2-.4-6.2.5-8.6 2.9"/></svg></span>
+      <span>배구부 데이터 분석</span>
     </div>
-    <div class="search-row">
-      <input id="search" type="text" placeholder="내 팀 중에서 검색..." oninput="render()"/>
+    <button class="btn btn-ghost" onclick="openGuide()" aria-label="사용설명서"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19V5.5"/></svg><span class="lbl">사용설명서</span></button>
+  </div>
+</header>
+<main class="content">
+  <div class="hero">
+    <div>
+      <h1>내 팀<small id="team-count"></small></h1>
+      <p>이 브라우저에 추가한 팀만 보여요. 팀 이름과 코드를 아는 사람만 팀을 열 수 있어요.</p>
+    </div>
+    <div class="hero-btns">
+      <button class="btn" onclick="openJoin()">팀 추가</button>
+      <button class="btn btn-p" onclick="openRegister()">새 팀 만들기</button>
     </div>
   </div>
-</div>
-<div class="content">
-  <div class="section-title">내 팀</div>
+  <div id="search-wrap"><input id="search" type="search" placeholder="내 팀 검색" oninput="render()"/></div>
   <div class="grid" id="team-grid"></div>
-</div>
-<div class="actions">
-  <button class="btn" onclick="openJoin()">+ 팀 추가</button>
-  <button class="btn btn-p" onclick="openRegister()">+ 새 팀 만들기</button>
-</div>
+</main>
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <div class="overlay" id="mo-join">
   <div class="modal">
-    <div class="modal-hd"><span class="modal-title">내 팀 추가</span><button class="x-btn" onclick="closeJoin()">×</button></div>
+    <div class="modal-hd"><span class="modal-title">내 팀 추가</span><button class="x-btn" onclick="closeJoin()" aria-label="닫기">×</button></div>
     <div class="fgrp">
-      <label>팀 이름 또는 URL 주소 *</label>
+      <label>팀 이름 또는 주소</label>
       <input id="join-identifier" placeholder="예: OO대학교 배구부 또는 oo-univ-vb" onkeydown="if(event.key==='Enter')gid('join-code').focus()"/>
     </div>
     <div class="fgrp">
-      <label>팀 코드 *</label>
-      <input id="join-code" type="password" placeholder="편집 비밀번호(코드)" onkeydown="if(event.key==='Enter')submitJoin()"/>
+      <label>팀 코드</label>
+      <input id="join-code" type="password" placeholder="팀 코드를 입력하세요" onkeydown="if(event.key==='Enter')submitJoin()"/>
     </div>
     <div class="modal-ft"><button class="btn" onclick="closeJoin()">취소</button><button class="btn btn-p" id="join-save-btn" onclick="submitJoin()">추가하기</button></div>
   </div>
@@ -110,22 +154,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;back
 
 <div class="overlay" id="mo-register">
   <div class="modal">
-    <div class="modal-hd"><span class="modal-title">새 팀 만들기</span><button class="x-btn" onclick="closeRegister()">×</button></div>
+    <div class="modal-hd"><span class="modal-title">새 팀 만들기</span><button class="x-btn" onclick="closeRegister()" aria-label="닫기">×</button></div>
     <div class="fgrp">
-      <label>팀/학교 이름 *</label>
+      <label>팀/학교 이름</label>
       <input id="reg-name" placeholder="예: OO대학교 배구부" oninput="suggestSlug()"/>
     </div>
     <div class="fgrp">
-      <label>팀 URL 주소 *</label>
+      <label>팀 주소</label>
       <input id="reg-slug" placeholder="예: oo-univ-vb"/>
-      <div class="hint">team.html?team=<span id="slug-preview">여기</span> 형태로 접속하게 됩니다. 영문/숫자/하이픈 권장.</div>
+      <div class="hint">team.html?team=<span id="slug-preview">여기</span> 형태로 접속해요. 영문·숫자·하이픈을 권장해요.</div>
     </div>
     <div class="fgrp">
-      <label>편집 비밀번호(코드) * <span style="font-weight:400">4자 이상</span></label>
-      <input id="reg-code" type="password" placeholder="선수 추가, 기록 입력 시 사용"/>
+      <label>팀 코드 <span style="font-weight:400">(4자 이상)</span></label>
+      <input id="reg-code" type="password" placeholder="선수 추가, 기록 입력에 쓰는 코드"/>
+      <div class="hint">코드를 잃어버리면 복구할 수 없어요. 꼭 기억해주세요.</div>
     </div>
     <div class="fgrp">
-      <label>편집 비밀번호 확인 *</label>
+      <label>팀 코드 확인</label>
       <input id="reg-code2" type="password" placeholder="다시 입력"/>
     </div>
     <div class="modal-ft"><button class="btn" onclick="closeRegister()">취소</button><button class="btn btn-p" id="reg-save-btn" onclick="submitRegister()">등록하고 시작하기</button></div>
@@ -135,10 +180,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;back
 <div class="overlay guide-overlay" id="mo-guide">
   <div class="modal">
     <div class="modal-hd">
-      <span class="modal-title">📖 사용설명서</span>
+      <span class="modal-title">사용설명서</span>
       <div class="modal-hd-actions">
         <a href="./guide.pdf" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
-        <button class="x-btn" onclick="closeGuide()">×</button>
+        <button class="x-btn" onclick="closeGuide()" aria-label="닫기">×</button>
       </div>
     </div>
     <iframe src="./guide.pdf" title="사용설명서"></iframe>
@@ -175,36 +220,33 @@ function setTeamSession(slug, obj){
 }
 
 function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const AV_COLORS=['#2563EB','#7C3AED','#0E9F6E','#E8590C','#D6336C','#0C8599'];
+function avColor(str){let h=0;for(const c of String(str||''))h=(h*31+c.charCodeAt(0))>>>0;return AV_COLORS[h%AV_COLORS.length];}
 function cardHtml(t){
-  return `<a class="card" href="./team.html?team=${encodeURIComponent(t.slug)}">
-    <button class="remove-btn" onclick="removeMyTeamLocal('${t.id}', event)" title="목록에서 제거">×</button>
-    <div class="card-name">${escapeHtml(t.name)}</div>
-    <div class="card-meta">team.html?team=${escapeHtml(t.slug)}</div>
+  const col=avColor(t.slug||t.name);
+  return `<a class="card" href="./team.html?team=${encodeURIComponent(t.slug)}" style="--c:${col}">
+    <span class="av">${escapeHtml(String(t.name||'팀').trim().slice(0,1))}</span>
+    <span class="card-txt"><span class="card-name">${escapeHtml(t.name)}</span><span class="card-meta">${escapeHtml(t.slug)}</span></span>
+    <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    <button class="remove-btn" onclick="removeMyTeamLocal('${t.id}', event)" title="목록에서 제거" aria-label="목록에서 제거">×</button>
   </a>`;
 }
-function guideCardHtml(){
-  return `<a class="card guide-card" href="#" onclick="openGuide();return false;">
-    <button class="remove-btn" onclick="hideGuideCard(event)" title="목록에서 숨기기">×</button>
-    <div class="card-name">📖 사용설명서</div>
-    <div class="card-meta">사용법이 궁금하면 여기를 눌러보세요</div>
-  </a>`;
-}
-function hideGuideCard(ev){
-  if(ev){ ev.preventDefault(); ev.stopPropagation(); }
-  try{ localStorage.setItem(GUIDE_HIDDEN_KEY, '1'); }catch(e){}
-  render();
-}
-
 function render(){
   const q = (gid('search').value||'').trim().toLowerCase();
   const all = myTeams();
   const filtered = all.filter(t=>t.name.toLowerCase().includes(q));
-  const teamsHtml = filtered.length
-    ? filtered.map(cardHtml).join('')
-    : `<div class="empty" style="grid-column:1/-1">${all.length===0 ? '아직 추가한 팀이 없어요.<br>오른쪽 아래 버튼으로 우리 팀을 추가하거나 새로 만들어보세요!' : '검색 결과가 없습니다.'}</div>`;
-  let guideHidden = false;
-  try{ guideHidden = localStorage.getItem(GUIDE_HIDDEN_KEY) === '1'; }catch(e){}
-  gid('team-grid').innerHTML = (guideHidden ? '' : guideCardHtml()) + teamsHtml;
+  gid('team-count').textContent = all.length ? all.length+'개' : '';
+  gid('search-wrap').style.display = all.length>=5 ? 'block' : 'none';
+  if(!all.length){
+    gid('team-grid').innerHTML = `<div class="empty">
+      <div class="empty-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.6 5.6 3.4 9M12 3C9.5 5.6 8.4 8.6 8.6 12M3.4 14.5c3.2-.4 6.2.5 8.6 2.9M20.6 14.5c-3.2-.4-6.2.5-8.6 2.9M5.4 6.5c3 .6 5.3 2.7 6.6 5.5M18.6 6.5c-3 .6-5.3 2.7-6.6 5.5"/></svg></div>
+      <div class="empty-t">아직 추가한 팀이 없어요</div>
+      <div class="empty-s">이미 있는 팀은 이름과 코드로 추가하고,<br>처음이라면 새 팀을 만들어보세요.</div>
+      <div class="empty-btns"><button class="btn" onclick="openJoin()">팀 추가</button><button class="btn btn-p" onclick="openRegister()">새 팀 만들기</button></div>
+    </div>`;
+    return;
+  }
+  gid('team-grid').innerHTML = filtered.length ? filtered.map(cardHtml).join('') : `<div class="empty"><div class="empty-s">검색 결과가 없어요.</div></div>`;
 }
 
 // ── 사용설명서 ──
