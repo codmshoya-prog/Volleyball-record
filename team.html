@@ -6,7 +6,17 @@
 <meta name="theme-color" content="#ffffff" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<title>배구부 데이터 분석</title>
+<title>Viggie</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="description" content="코트 옆에서 버튼만 누르면 기록 끝. 선수별 수치는 자동 계산, 완전 무료 배구부 기록 앱." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Viggie" />
+<meta property="og:title" content="Viggie · 배구 기록" />
+<meta property="og:description" content="코트 옆에서 버튼만 누르면 기록 끝. 선수별 수치는 자동 계산, 완전 무료 배구부 기록 앱." />
+<meta property="og:image" content="https://volleyball-record-snowy.vercel.app/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="noindex" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -439,7 +449,7 @@ tbody tr td{transition:background-color .12s ease}
  <div class="header-in">
   <div class="header-top">
     <a class="back-link" href="./index.html" aria-label="팀 목록으로"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>팀 목록</span></a>
-    <div class="team-id"><span class="team-mark" id="team-mark">팀</span><h1 id="team-title">배구부 데이터 분석</h1></div>
+    <div class="team-id"><span class="team-mark" id="team-mark">팀</span><h1 id="team-title">Viggie</h1></div>
     <span class="tag" id="conn-status">연결 중...</span>
     <span class="tag lock" id="lock-status" onclick="toggleLock()" style="display:none"></span>
     <div class="hdr-right">
@@ -1049,7 +1059,7 @@ async function renameTeam(){
   const {data, error} = await sb.rpc('rename_team',{p_team_id:TEAM_ID, p_code:code, p_new_name:newName.trim()});
   if(error || !data){ toast('이름 변경 실패: '+(error?error.message:'코드가 올바르지 않습니다.'),'error'); return; }
   TEAM_NAME = newName.trim();
-  document.title='배구부 데이터 분석 - '+TEAM_NAME;
+  document.title='Viggie · '+TEAM_NAME;
   setTeamTitle();
   setTeamCache(TEAM_PARAM, {id:TEAM_ID, name:TEAM_NAME, code:editCode, color:TEAM_COLOR});
   updateMyTeamName(TEAM_ID, TEAM_NAME);
@@ -1196,7 +1206,7 @@ async function submitGateCode(){
   applyTeamColor(team.accent_color);
   setTeamCache(team.slug, {id:TEAM_ID, name:TEAM_NAME, code:editCode, color:TEAM_COLOR});
   saveMyTeam(TEAM_ID, team.slug, TEAM_NAME);
-  document.title='배구부 데이터 분석 - '+TEAM_NAME;
+  document.title='Viggie · '+TEAM_NAME;
   setTeamTitle();
   hideGate();
 }
@@ -1217,7 +1227,7 @@ async function loadAll(){
     applyTeamColor(cache.color);
     const ok2 = await fetchAllData(cache.code);
     if(ok2){
-      document.title='배구부 데이터 분석 - '+TEAM_NAME;
+      document.title='Viggie · '+TEAM_NAME;
       setTeamTitle();
       hideGate();
       return;

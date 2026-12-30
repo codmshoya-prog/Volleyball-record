@@ -4,7 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#ffffff" />
-<title>배구부 데이터 분석 - 내 팀</title>
+<title>Viggie · 내 팀</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="description" content="코트 옆에서 버튼만 누르면 기록 끝. 선수별 수치는 자동 계산, 완전 무료 배구부 기록 앱." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Viggie" />
+<meta property="og:title" content="Viggie · 배구 기록" />
+<meta property="og:description" content="코트 옆에서 버튼만 누르면 기록 끝. 선수별 수치는 자동 계산, 완전 무료 배구부 기록 앱." />
+<meta property="og:image" content="https://volleyball-record-snowy.vercel.app/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -23,9 +33,9 @@ body{font-family:var(--font);background:var(--bg3);color:var(--text);font-size:1
 button,input{font-family:inherit;color:inherit}
 .topbar{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
 .topbar-in{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.02em}
-.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center}
-.brand-mark svg{width:20px;height:20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.brand-mark{width:34px;height:34px;display:block;flex:none}
+.brand-mark svg{width:34px;height:34px;display:block}
 .content{max-width:960px;margin:0 auto;padding:32px 20px 80px}
 .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .hero h1{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
@@ -115,8 +125,8 @@ button,input{font-family:inherit;color:inherit}
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.6 5.6 3.4 9M12 3C9.5 5.6 8.4 8.6 8.6 12M3.4 14.5c3.2-.4 6.2.5 8.6 2.9M20.6 14.5c-3.2-.4-6.2.5-8.6 2.9"/></svg></span>
-      <span>배구부 데이터 분석</span>
+      <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#FFD60A"/><path d="M15.5 23 32 51l16.5-28" fill="none" stroke="#14203F" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13.5" r="7" fill="#14203F"/></svg></span>
+      <span>Viggie</span>
     </div>
     <button class="btn btn-ghost" onclick="openGuide()" aria-label="사용설명서"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19V5.5"/></svg><span class="lbl">사용설명서</span></button>
   </div>
